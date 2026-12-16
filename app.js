@@ -5,6 +5,8 @@
   const $ = (id) => document.getElementById(id);
   const D = window.GW_DATI;
   const CHIAVE = 'gw-chiave';
+  // Sessioni che il portale passa alle app (stesso sito, stesso spazio del browser): vanno tolte all'uscita.
+  const SSO_KEYS = ['redfox_accesso', 'gw_hr', 'gw_eden', 'gw_valdiflora', 'gw_sso'];
   const enc = new TextEncoder(), dec = new TextDecoder();
   const daB64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
   const aB64 = (u) => btoa(String.fromCharCode(...u));
@@ -19,6 +21,17 @@
     const k = await crypto.subtle.importKey('raw', bits, 'AES-GCM', false, ['decrypt']);
     const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: daB64(D.iv) }, k, daB64(D.ct));
     return JSON.parse(dec.decode(pt));
+  }
+
+  function scriviSso(sso, st) {
+    try {
+      SSO_KEYS.forEach((k) => { sessionStorage.removeItem(k); localStorage.removeItem(k); });
+      (sso || []).forEach((x) => st.setItem(x.k, x.v));
+      st.setItem('gw_sso', '1');
+    } catch (e) { /* storage non disponibile: le app chiederanno la password */ }
+  }
+  function toglisSso() {
+    try { SSO_KEYS.forEach((k) => { sessionStorage.removeItem(k); localStorage.removeItem(k); }); } catch (e) {}
   }
 
   // ---------- grafica ----------
@@ -77,7 +90,9 @@
       box.appendChild(el);
     });
   }
-  function mostraHub(aziende) {
+  function mostraHub(dati, st) {
+    const aziende = Array.isArray(dati) ? dati : dati.aziende;
+    scriviSso(Array.isArray(dati) ? [] : dati.sso, st);
     $('vista-login').hidden = true;
     $('vista-hub').hidden = false;
     document.querySelector('meta[name=theme-color]').content = '#1f6b45';
@@ -97,6 +112,7 @@
   function esci() {
     sessionStorage.removeItem(CHIAVE);
     localStorage.removeItem(CHIAVE);
+    toglisSso();
     $('parola').value = '';
     mostraLogin();
   }
@@ -116,10 +132,11 @@
     const b = $('entra'); b.disabled = true; b.textContent = 'Controllo…';
     try {
       const bits = await bitsDa(utente, parola);
-      const aziende = await apri(bits);
+      const dati = await apri(bits);
       const val = aB64(bits);
-      (($('ricorda').checked) ? localStorage : sessionStorage).setItem(CHIAVE, val);
-      mostraHub(aziende);
+      const st = $('ricorda').checked ? localStorage : sessionStorage;
+      st.setItem(CHIAVE, val);
+      mostraHub(dati, st);
     } catch (e) {
       await new Promise((r) => setTimeout(r, 700));
       errore('Utente o password non corretti.');
@@ -129,10 +146,11 @@
   }
 
   async function riprendi() {
-    const val = sessionStorage.getItem(CHIAVE) || localStorage.getItem(CHIAVE);
+    const st = sessionStorage.getItem(CHIAVE) ? sessionStorage : localStorage;
+    const val = st.getItem(CHIAVE);
     if (!val || !window.crypto || !crypto.subtle) return false;
-    try { mostraHub(await apri(daB64(val))); return true; }
-    catch (e) { sessionStorage.removeItem(CHIAVE); localStorage.removeItem(CHIAVE); return false; }
+    try { mostraHub(await apri(daB64(val)), st); return true; }
+    catch (e) { sessionStorage.removeItem(CHIAVE); localStorage.removeItem(CHIAVE); toglisSso(); return false; }
   }
 
   decorazioni();
