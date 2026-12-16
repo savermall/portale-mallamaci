@@ -71,7 +71,7 @@
       const fiore = (window.FIORI[a.fiore] || window.FIORI.hr)();
       el.innerHTML = `<div class="az-img">${fiore}</div>` +
         `<div class="az-corpo"><h3></h3><p></p><div class="az-piede"><span class="chip ${presto ? 'presto' : ''}">${presto ? 'In arrivo' : 'Online'}</span>` +
-        `<span class="apri">${presto ? 'Catalogo in preparazione' : 'Inserisci ordine →'}</span></div></div>`;
+        `<span class="apri">${presto ? '' : 'Inserisci ordine →'}</span></div></div>`;
       el.querySelector('h3').textContent = a.nome;
       el.querySelector('p').textContent = a.sotto || '';
       box.appendChild(el);

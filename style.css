@@ -13,7 +13,7 @@ h1,h2,h3,p{margin:0}
 /* ---------- ACCESSO ---------- */
 .login{position:relative;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px;overflow:hidden;
   background:radial-gradient(1200px 700px at 15% 10%,#2c8a58 0,transparent 60%),radial-gradient(900px 600px at 90% 95%,#7a1f2a 0,transparent 55%),linear-gradient(160deg,#143324,#0d2017 70%)}
-.deco{position:absolute;opacity:.2;pointer-events:none}
+.deco{position:absolute;opacity:.42;pointer-events:none;filter:saturate(1.25) blur(.4px)}
 .deco svg{width:100%;height:100%}
 .deco-a{width:min(62vw,520px);aspect-ratio:1;left:-14%;bottom:-18%;transform:rotate(-12deg)}
 .deco-b{width:min(52vw,440px);aspect-ratio:1;right:-12%;top:-14%;transform:rotate(18deg)}
@@ -48,7 +48,7 @@ h1,h2,h3,p{margin:0}
 
 /* ---------- PORTALE ---------- */
 .testata{position:relative;color:#fff;padding:18px 22px 84px;overflow:hidden;
-  background:radial-gradient(900px 380px at 85% -20%,#c8202b55,transparent 60%),radial-gradient(800px 380px at 5% 120%,#f2b21c33,transparent 60%),linear-gradient(160deg,#1f6b45,#12271c 80%)}
+  background:radial-gradient(700px 300px at 92% -30%,#c8202b2e,transparent 65%),radial-gradient(800px 380px at 5% 120%,#f2b21c33,transparent 60%),linear-gradient(160deg,#1f6b45,#12271c 80%)}
 .stelle{position:absolute;inset:0;pointer-events:none}
 .stella{position:absolute;color:#f2b21c;opacity:.7;animation:brilla 3.2s ease-in-out infinite}
 @keyframes brilla{50%{opacity:.15;transform:scale(.7)}}
@@ -85,9 +85,9 @@ a.az:hover .az-img svg{transform:scale(1.08) rotate(4deg)}
 .az-corpo h3{font-size:24px;letter-spacing:-.02em;color:var(--bosco)}
 .az-corpo p{font-size:14.5px;color:var(--tenue);line-height:1.35}
 .az-piede{margin-top:auto;padding-top:14px;display:flex;align-items:center;justify-content:space-between}
-.chip{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--menta);color:var(--foglia)}
+.chip{white-space:nowrap;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--menta);color:var(--foglia)}
 .chip.presto{background:#fff1cf;color:#8a5d05}
-.apri{font-weight:700;color:var(--foglia);font-size:15px}
+.apri{white-space:nowrap;font-weight:700;color:var(--foglia);font-size:15px}
 a.az:hover .apri{letter-spacing:.01em}
 .az.presto{cursor:default}
 .az.presto .az-img svg{filter:grayscale(.25) drop-shadow(0 10px 12px rgba(0,0,0,.18));opacity:.9}
