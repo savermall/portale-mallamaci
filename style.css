@@ -1,0 +1,109 @@
+:root{
+  --bosco:#12271c; --foglia:#1f6b45; --foglia-c:#46a96b; --menta:#e6f1ea;
+  --rosso:#c8202b; --oro:#f2b21c; --rosa:#e0679a; --bronzo:#c9622a;
+  --carta:#fff; --fondo:#f4f2ec; --linea:#e4e0d5; --testo:#17211b; --tenue:#667068;
+  --r:20px; --ombra:0 1px 2px rgba(18,39,28,.06),0 14px 34px -18px rgba(18,39,28,.45);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--fondo);color:var(--testo);min-height:100vh;min-height:100dvh}
+[hidden]{display:none!important}
+h1,h2,h3,p{margin:0}
+
+/* ---------- ACCESSO ---------- */
+.login{position:relative;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px;overflow:hidden;
+  background:radial-gradient(1200px 700px at 15% 10%,#2c8a58 0,transparent 60%),radial-gradient(900px 600px at 90% 95%,#7a1f2a 0,transparent 55%),linear-gradient(160deg,#143324,#0d2017 70%)}
+.deco{position:absolute;opacity:.2;pointer-events:none}
+.deco svg{width:100%;height:100%}
+.deco-a{width:min(62vw,520px);aspect-ratio:1;left:-14%;bottom:-18%;transform:rotate(-12deg)}
+.deco-b{width:min(52vw,440px);aspect-ratio:1;right:-12%;top:-14%;transform:rotate(18deg)}
+.petali{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.petalo{position:absolute;top:-8%;border-radius:60% 0 60% 0;opacity:.85;animation:cade linear infinite}
+@keyframes cade{0%{transform:translate3d(0,-10vh,0) rotate(0)}100%{transform:translate3d(var(--dx,40px),112vh,0) rotate(540deg)}}
+
+.scheda-login{position:relative;z-index:1;width:min(420px,100%);background:rgba(255,255,255,.97);border-radius:26px;padding:34px 30px 24px;
+  box-shadow:0 30px 70px -20px rgba(0,0,0,.6);text-align:center}
+.marchio{width:78px;height:78px;margin:-70px auto 12px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.35))}
+.marchio svg{width:100%;height:100%}
+.scheda-login h1{font-size:34px;letter-spacing:-.02em;color:var(--bosco);font-weight:800}
+.di{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:20px;color:var(--foglia);margin:0 0 22px}
+.scheda-login label{display:block;text-align:left;font-size:13px;font-weight:600;color:var(--tenue);margin:12px 4px 6px}
+.scheda-login input[type=text],.scheda-login input[type=password]{width:100%;font:inherit;font-size:17px;padding:13px 14px;border:1.5px solid var(--linea);border-radius:14px;background:#fbfaf6;color:var(--testo);outline:none;transition:border-color .15s,box-shadow .15s}
+.scheda-login input:focus{border-color:var(--foglia);box-shadow:0 0 0 4px rgba(31,107,69,.15)}
+.campo-pass{position:relative}
+.campo-pass input{padding-right:50px!important}
+.occhio{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;font-size:20px;padding:8px 10px;cursor:pointer;opacity:.6}
+.occhio:hover{opacity:1}
+.scheda-login label.ricorda{display:flex;gap:9px;align-items:center;font-weight:500;font-size:14px;margin:16px 2px 4px;cursor:pointer}
+.ricorda input{width:18px;height:18px;accent-color:var(--foglia)}
+.btn-entra{width:100%;margin-top:16px;font:inherit;font-weight:700;font-size:18px;padding:14px;border:0;border-radius:14px;cursor:pointer;color:#fff;
+  background:linear-gradient(135deg,#1f6b45,#2b8a57);box-shadow:0 10px 22px -10px rgba(31,107,69,.9);transition:transform .12s,filter .12s}
+.btn-entra:hover{filter:brightness(1.08)}
+.btn-entra:active{transform:scale(.985)}
+.btn-entra[disabled]{filter:grayscale(.4) brightness(.95);cursor:progress}
+.errore{margin-top:14px;padding:10px 12px;border-radius:12px;background:#fdecec;color:#9b1c1c;font-size:14px;font-weight:600}
+.nota{margin-top:16px;font-size:12px;color:#9aa39c;letter-spacing:.08em;text-transform:uppercase}
+.scossa{animation:scossa .35s}
+@keyframes scossa{20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+
+/* ---------- PORTALE ---------- */
+.testata{position:relative;color:#fff;padding:18px 22px 84px;overflow:hidden;
+  background:radial-gradient(900px 380px at 85% -20%,#c8202b55,transparent 60%),radial-gradient(800px 380px at 5% 120%,#f2b21c33,transparent 60%),linear-gradient(160deg,#1f6b45,#12271c 80%)}
+.stelle{position:absolute;inset:0;pointer-events:none}
+.stella{position:absolute;color:#f2b21c;opacity:.7;animation:brilla 3.2s ease-in-out infinite}
+@keyframes brilla{50%{opacity:.15;transform:scale(.7)}}
+.testata-in{position:relative;display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:0 auto}
+.marca{display:flex;align-items:center;gap:11px}
+.marchio-pic{width:42px;height:42px;display:block}
+.marchio-pic svg{width:100%;height:100%}
+.marca-testo{display:flex;flex-direction:column;line-height:1.1}
+.marca-testo b{font-size:18px;letter-spacing:-.01em}
+.marca-testo i{font-family:Georgia,serif;font-size:14px;opacity:.85}
+.btn-esci{font:inherit;font-weight:600;font-size:14px;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:8px 16px;cursor:pointer;backdrop-filter:blur(4px)}
+.btn-esci:hover{background:rgba(255,255,255,.26)}
+.benvenuto{position:relative;max-width:1100px;margin:34px auto 0}
+.data-oggi{font-size:13px;letter-spacing:.12em;text-transform:uppercase;opacity:.8;font-weight:600}
+.benvenuto h2{font-size:clamp(34px,6vw,54px);letter-spacing:-.03em;font-weight:800;margin:6px 0 4px}
+.sotto{font-size:clamp(16px,2.4vw,20px);opacity:.9}
+.onda{position:absolute;left:0;bottom:-1px;width:100%;height:60px;fill:var(--fondo)}
+
+.aziende{max-width:1100px;margin:-26px auto 0;padding:0 18px 30px;display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));position:relative}
+.az{position:relative;display:flex;flex-direction:column;background:var(--carta);border-radius:var(--r);overflow:hidden;text-decoration:none;color:inherit;box-shadow:var(--ombra);
+  transition:transform .18s,box-shadow .18s;animation:entra .5s both}
+@keyframes entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+a.az:hover{transform:translateY(-5px);box-shadow:0 2px 4px rgba(18,39,28,.08),0 26px 44px -18px rgba(18,39,28,.55)}
+a.az:active{transform:scale(.99)}
+.az-img{height:190px;display:grid;place-items:center;position:relative;overflow:hidden}
+.az-img svg{width:150px;height:150px;filter:drop-shadow(0 10px 12px rgba(0,0,0,.22));transition:transform .35s}
+a.az:hover .az-img svg{transform:scale(1.08) rotate(4deg)}
+.az-img::after{content:"";position:absolute;inset:auto -10% -40% -10%;height:60%;background:radial-gradient(closest-side,rgba(255,255,255,.35),transparent);pointer-events:none}
+.t-rosso .az-img{background:linear-gradient(150deg,#ffe3e0,#f6a8a3)}
+.t-verde .az-img{background:linear-gradient(150deg,#e1f4e6,#9ed8ae)}
+.t-oro   .az-img{background:linear-gradient(150deg,#fff1cf,#f6c978)}
+.t-menta .az-img{background:linear-gradient(150deg,#e3f3f1,#a6dacf)}
+.az-corpo{padding:16px 18px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
+.az-corpo h3{font-size:24px;letter-spacing:-.02em;color:var(--bosco)}
+.az-corpo p{font-size:14.5px;color:var(--tenue);line-height:1.35}
+.az-piede{margin-top:auto;padding-top:14px;display:flex;align-items:center;justify-content:space-between}
+.chip{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--menta);color:var(--foglia)}
+.chip.presto{background:#fff1cf;color:#8a5d05}
+.apri{font-weight:700;color:var(--foglia);font-size:15px}
+a.az:hover .apri{letter-spacing:.01em}
+.az.presto{cursor:default}
+.az.presto .az-img svg{filter:grayscale(.25) drop-shadow(0 10px 12px rgba(0,0,0,.18));opacity:.9}
+.az.presto .apri{color:#9a8a66}
+
+.piede{max-width:1100px;margin:0 auto;padding:10px 22px 40px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--tenue)}
+
+@media (max-width:560px){
+  .scheda-login{padding:30px 22px 22px}
+  .testata{padding:14px 16px 76px}
+  .aziende{grid-template-columns:1fr;padding:0 14px 20px}
+  .az-img{height:160px}
+  .az-img svg{width:128px;height:128px}
+  .piede{flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){
+  .petalo,.stella,.az{animation:none!important}
+  .az,.az-img svg{transition:none!important}
+}

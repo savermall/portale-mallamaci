@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#12271c">
+<title>Green World di Mallamaci</title>
+<link rel="icon" href="icona.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+
+<!-- ACCESSO -->
+<section id="vista-login" class="login">
+  <div class="petali" aria-hidden="true"></div>
+  <div class="deco deco-a" id="deco-a" aria-hidden="true"></div>
+  <div class="deco deco-b" id="deco-b" aria-hidden="true"></div>
+
+  <form id="form-login" class="scheda-login" autocomplete="on" novalidate>
+    <div class="marchio" id="marchio-login" aria-hidden="true"></div>
+    <h1>Green World</h1>
+    <p class="di">di Mallamaci</p>
+
+    <label for="utente">Utente</label>
+    <input id="utente" name="username" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+
+    <label for="parola">Password</label>
+    <div class="campo-pass">
+      <input id="parola" name="password" type="password" autocomplete="current-password" required>
+      <button type="button" id="mostra" class="occhio" aria-label="Mostra la password">👁</button>
+    </div>
+
+    <label class="ricorda"><input type="checkbox" id="ricorda"> Resta connesso su questo dispositivo</label>
+
+    <button type="submit" id="entra" class="btn-entra">Entra</button>
+    <p id="errore" class="errore" role="alert" hidden></p>
+    <p class="nota">Accesso riservato</p>
+  </form>
+</section>
+
+<!-- PORTALE -->
+<main id="vista-hub" class="hub" hidden>
+  <header class="testata">
+    <div class="stelle" aria-hidden="true"></div>
+    <div class="testata-in">
+      <div class="marca">
+        <span class="marchio-pic" id="marchio-hub" aria-hidden="true"></span>
+        <span class="marca-testo"><b>Green World</b><i>di Mallamaci</i></span>
+      </div>
+      <button type="button" id="esci" class="btn-esci">Esci</button>
+    </div>
+    <div class="benvenuto">
+      <p id="data-oggi" class="data-oggi"></p>
+      <h2 id="saluto">Buongiorno</h2>
+      <p class="sotto">Scegli l’azienda e inserisci l’ordine.</p>
+    </div>
+    <svg class="onda" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30C240 70 480 0 720 25S1200 60 1440 20V60H0Z"/></svg>
+  </header>
+
+  <section class="aziende" id="aziende" aria-label="Aziende"></section>
+
+  <footer class="piede">
+    <span>Green World di Mallamaci</span>
+    <span>Gli ordini non si ricopiano più a penna. 🌱</span>
+  </footer>
+</main>
+
+<script src="dati.js?v=1"></script>
+<script src="fiori.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
