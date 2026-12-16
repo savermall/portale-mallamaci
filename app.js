@@ -72,6 +72,9 @@
     const d = new Date().toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
     $('data-oggi').textContent = d;
   }
+  // Loghi delle aziende (file pubblici in logos/, non sono segreti)
+  const LOGHI = { redfox: ['logos/dummenorange.svg', 'Dümmen Orange', 'logo-largo'], eden: ['logos/eden.png', 'EDEN Resine Isolanti', ''],
+    valdiflora: ['logos/valdiflora.png', 'La Nuova Valdiflora', ''], hr: ['logos/hr.png', 'H&R the wire man', 'logo-largo'] };
   function disegna(aziende) {
     const box = $('aziende');
     box.innerHTML = '';
@@ -82,7 +85,9 @@
       el.style.animationDelay = `${i * 70}ms`;
       if (!presto) { el.href = a.url; }
       const fiore = (window.FIORI[a.fiore] || window.FIORI.hr)();
-      el.innerHTML = `<div class="az-img">${fiore}</div>` +
+      const L = LOGHI[a.id];
+      const logo = L ? `<span class="az-logo ${L[2]}"><img src="${L[0]}" alt="${L[1]}" loading="eager"></span>` : '';
+      el.innerHTML = `<div class="az-img"><span class="az-fiore">${fiore}</span>${logo}</div>` +
         `<div class="az-corpo"><h3></h3><p></p><div class="az-piede"><span class="chip ${presto ? 'presto' : ''}">${presto ? 'In arrivo' : 'Online'}</span>` +
         `<span class="apri">${presto ? '' : 'Inserisci ordine →'}</span></div></div>`;
       el.querySelector('h3').textContent = a.nome;

@@ -73,10 +73,14 @@ h1,h2,h3,p{margin:0}
 @keyframes entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 a.az:hover{transform:translateY(-5px);box-shadow:0 2px 4px rgba(18,39,28,.08),0 26px 44px -18px rgba(18,39,28,.55)}
 a.az:active{transform:scale(.99)}
-.az-img{height:190px;display:grid;place-items:center;position:relative;overflow:hidden}
-.az-img svg{width:150px;height:150px;filter:drop-shadow(0 10px 12px rgba(0,0,0,.22));transition:transform .35s}
-a.az:hover .az-img svg{transform:scale(1.08) rotate(4deg)}
-.az-img::after{content:"";position:absolute;inset:auto -10% -40% -10%;height:60%;background:radial-gradient(closest-side,rgba(255,255,255,.35),transparent);pointer-events:none}
+.az-img{height:200px;display:grid;place-items:center;position:relative;overflow:hidden}
+.az-fiore{position:absolute;right:-12px;bottom:-34px;width:136px;height:136px;opacity:.95;transform:rotate(-8deg);transition:transform .35s}
+.az-fiore svg{width:100%;height:100%;filter:drop-shadow(0 8px 10px rgba(0,0,0,.22))}
+a.az:hover .az-fiore{transform:rotate(4deg) scale(1.08)}
+.az-logo{position:absolute;z-index:1;top:24px;left:50%;transform:translateX(-50%);display:grid;place-items:center;background:#fff;border-radius:18px;padding:14px 20px;width:min(84%,250px);min-height:80px;
+  box-shadow:0 10px 24px -10px rgba(18,39,28,.5)}
+.az-logo img{display:block;max-width:100%;max-height:56px;width:auto;height:auto;object-fit:contain}
+.az-logo.logo-largo img{max-height:44px;width:100%}
 .t-rosso .az-img{background:linear-gradient(150deg,#ffe3e0,#f6a8a3)}
 .t-verde .az-img{background:linear-gradient(150deg,#e1f4e6,#9ed8ae)}
 .t-oro   .az-img{background:linear-gradient(150deg,#fff1cf,#f6c978)}
@@ -90,7 +94,7 @@ a.az:hover .az-img svg{transform:scale(1.08) rotate(4deg)}
 .apri{white-space:nowrap;font-weight:700;color:var(--foglia);font-size:15px}
 a.az:hover .apri{letter-spacing:.01em}
 .az.presto{cursor:default}
-.az.presto .az-img svg{filter:grayscale(.25) drop-shadow(0 10px 12px rgba(0,0,0,.18));opacity:.9}
+.az.presto .az-fiore{opacity:.75}
 .az.presto .apri{color:#9a8a66}
 
 .piede{max-width:1100px;margin:0 auto;padding:10px 22px 40px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--tenue)}
@@ -99,8 +103,9 @@ a.az:hover .apri{letter-spacing:.01em}
   .scheda-login{padding:30px 22px 22px}
   .testata{padding:14px 16px 76px}
   .aziende{grid-template-columns:1fr;padding:0 14px 20px}
-  .az-img{height:160px}
-  .az-img svg{width:128px;height:128px}
+  .az-img{height:170px}
+  .az-fiore{width:120px;height:120px;right:-10px;bottom:-30px}
+  .az-logo{top:18px;min-height:72px}
   .piede{flex-direction:column}
 }
 @media (prefers-reduced-motion:reduce){
