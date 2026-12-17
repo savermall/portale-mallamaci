@@ -89,7 +89,7 @@
       const logo = L ? `<span class="az-logo ${L[2]}"><img src="${L[0]}" alt="${L[1]}" loading="eager"></span>` : '';
       el.innerHTML = `<div class="az-img"><span class="az-fiore">${fiore}</span>${logo}</div>` +
         `<div class="az-corpo"><h3></h3><p></p><div class="az-piede"><span class="chip ${presto ? 'presto' : ''}">${presto ? 'In arrivo' : 'Online'}</span>` +
-        `<span class="apri">${presto ? '' : 'Inserisci ordine →'}</span></div></div>`;
+        `<span class="apri">${presto ? '' : (a.azione || 'Inserisci ordine →')}</span></div></div>`;
       el.querySelector('h3').textContent = a.nome;
       el.querySelector('p').textContent = a.sotto || '';
       box.appendChild(el);
